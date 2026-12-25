@@ -22,7 +22,7 @@ class _AuthFormState extends State<AuthForm> {
     FocusScope.of(context).unfocus();
 
     if (_authData.image == null && _authData.isSignup) {
-      Scaffold.of(context).showSnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Precisamos da sua foto!'),
           backgroundColor: Theme.of(context).errorColor,
@@ -102,12 +102,12 @@ class _AuthFormState extends State<AuthForm> {
                     },
                   ),
                   SizedBox(height: 12),
-                  RaisedButton(
+                  ElevatedButton(
                     child: Text(_authData.isLogin ? 'Entrar' : 'Cadastrar'),
                     onPressed: _submit,
                   ),
-                  FlatButton(
-                    textColor: Theme.of(context).primaryColor,
+                  TextButton(
+                    style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
                     child: Text(
                       _authData.isLogin
                           ? 'Criar uma nova conta?'

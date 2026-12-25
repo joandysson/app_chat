@@ -7,7 +7,7 @@ class Messages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final User user = FirebaseAuth.instance.currentUser;
-    return StreamBuilder(
+    return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: FirebaseFirestore.instance
           .collection('chat')
           .orderBy('createdAt', descending: true)
@@ -17,7 +17,7 @@ class Messages extends StatelessWidget {
           return Center(child: CircularProgressIndicator());
         }
 
-        final chatDocs = chatSnapshot.data.documents;
+        final chatDocs = chatSnapshot.data.docs;
         return ListView.builder(
           reverse: true,
           itemCount: chatDocs.length,
@@ -26,7 +26,7 @@ class Messages extends StatelessWidget {
             chatDocs[i].get('userName'),
             chatDocs[i].get('userImage'),
             chatDocs[i].get('userId') == user.uid,
-            key: ValueKey(chatDocs[i].documentID),
+            key: ValueKey(chatDocs[i].id),
           ),
         );
       },

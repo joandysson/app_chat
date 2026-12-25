@@ -4,7 +4,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 class Auth extends StatefulWidget {
   @override
@@ -40,7 +39,7 @@ class _AuthState extends State<Auth> {
             .child('user_images')
             .child(authResult.user.uid + '.jpg');
 
-        await ref.putFile(authData.image).onComplete;
+        await ref.putFile(authData.image);
         final url = await ref.getDownloadURL();
 
         final userData = {
@@ -54,9 +53,9 @@ class _AuthState extends State<Auth> {
             .doc(authResult.user.uid)
             .set(userData);
       }
-    } on PlatformException catch (err) {
+    } on FirebaseAuthException catch (err) {
       final msg = err.message ?? 'Ocorreu um erro! Verifique suas credenciais!';
-      _scaffoldKey.currentState.showSnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(msg),
           backgroundColor: Theme.of(context).errorColor,

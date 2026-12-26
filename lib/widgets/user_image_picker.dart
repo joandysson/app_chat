@@ -17,12 +17,13 @@ class _UserImagePickerState extends State<UserImagePicker> {
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();
-    final pickedImage = await picker.getImage(
+    final pickedImage = await picker.pickImage(
       source: ImageSource.camera,
       imageQuality: 50,
       maxWidth: 150,
     );
 
+    if (pickedImage == null || !mounted) return;
     setState(() {
       _pickedImageFile = File(pickedImage.path);
     });
@@ -40,7 +41,7 @@ class _UserImagePickerState extends State<UserImagePicker> {
           backgroundImage:
               _pickedImageFile != null ? FileImage(_pickedImageFile) : null,
         ),
-        FlatButton.icon(
+        TextButton.icon(
           icon: Icon(
             Icons.image,
             color: Theme.of(context).primaryColor,

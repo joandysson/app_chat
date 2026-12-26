@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app_chat/widgets/messages.dart';
 import 'package:app_chat/widgets/new_message.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -10,30 +12,38 @@ class Chat extends StatefulWidget {
 }
 
 class _ChatState extends State<Chat> {
+  StreamSubscription<RemoteMessage> _foregroundMessages;
+  StreamSubscription<RemoteMessage> _openedMessages;
+
   @override
   void initState() {
     super.initState();
+    final fbm = FirebaseMessaging.instance;
+    _foregroundMessages = FirebaseMessaging.onMessage.listen((msg) {
+      debugPrint('onMessage...');
+    });
+    _openedMessages = FirebaseMessaging.onMessageOpenedApp.listen((msg) {
+      debugPrint('onResume...');
+    });
+    _configureNotifications(fbm);
+  }
 
-    final fbm = FirebaseMessaging();
-    fbm.configure(
-      onMessage: (msg) {
-        print('onMessage...');
-        print(msg);
-        return;
-      },
-      onResume: (msg) {
-        print('onResume...');
-        print(msg);
-        return;
-      },
-      onLaunch: (msg) {
-        print('onResume...');
-        print(msg);
-        return;
-      },
-    );
-    fbm.subscribeToTopic('chat');
-    fbm.requestNotificationPermissions();
+  Future<void> _configureNotifications(FirebaseMessaging fbm) async {
+    try {
+      await fbm.requestPermission();
+      await fbm.subscribeToTopic('chat');
+      final message = await fbm.getInitialMessage();
+      if (message != null) debugPrint('onLaunch...');
+    } catch (_) {
+      debugPrint('Could not configure chat notifications.');
+    }
+  }
+
+  @override
+  void dispose() {
+    _foregroundMessages?.cancel();
+    _openedMessages?.cancel();
+    super.dispose();
   }
 
   @override

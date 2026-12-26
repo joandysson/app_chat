@@ -23,11 +23,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cloud_firestore: ^0.14.0+2
-  firebase_auth: ^0.18.0+1
-  image_picker: ^0.6.7+7
-  firebase_storage: ^4.0.0
-  firebase_messaging: ^7.0.0
+  cloud_firestore: ^3.5.1
+  firebase_auth: ^3.11.2
+  firebase_core: ^1.24.0
+  image_picker: ^0.8.7+5
+  firebase_storage: ^10.3.11
+  firebase_messaging: ^13.1.0
 
 
   # The following adds the Cupertino Icons font to your application.
